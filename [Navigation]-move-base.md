@@ -203,3 +203,67 @@ global_costmap:
    - {name: static_layer,        type: "costmap_2d::StaticLayer"}
 ```
 - global_costmap_params.yaml의 예시이다.
+
+## 3. trajectory planner에 대한 Parameters
+```yaml
+max_vel_x: 0.2
+```
+- trajectory planner가 설정해주는 최대 linear 속도
+```yaml
+min_vel_x: 0.1
+```
+- trajectory planner가 설정해주는 최소 linear 속도
+- 구름 저항 및 다른 힘들이 로봇이 움직일때 작용할 수 있으므로 이를 막기위해 조정되어야한다.
+```yaml
+max_vel_theta: 0.35
+min_vel_theta: -0.35
+```
+- trajectory planner가 설정해줘야할 최대 angular 속도
+```yaml
+min_in_place_vel_theta: 0.25
+```
+- trajectory planner가 설정해줘야할 최소 angular 속도
+- 이 또한 구름 저항 및 다른 힘들에 저항하기 위해 조정되야한다.
+```yaml
+acc_lim_theta: 0.25
+acc_lim_x: 2.5
+acc_lim_Y: 2.5
+```
+- trajectory planner에 의해 사용되는 최대 가속도 값들이다.
+```yaml
+holonomic_robot: false
+```
+- 로봇이 홀로노믹인지 아닌지 정의하는 파라미터
+```yaml
+meter_scoring: true
+```
+- 비용함수 인자들이 map cell들이나 meter로 표현될지 결정하는 파라미터다.
+- true일 경우 meter도 고려된다.
+- 로봇이 홀로노믹인지 아닌지 정의하는 파라미터
+```yaml
+xy_goal_tolerance: 0.15
+yaw_goal_tolerance: 0.25
+```
+- 목적지까지 얼마나 멀리 있어야 도착했다고 고려될 수 있는지를 설정하는 파라미터
+- Linear tolerance는 meter이다.
+- Angular tolerance는 radian이다.
+```yaml
+TrajectoryPlannerROS:
+  max_vel_x: 0.2
+  min_vel_x: 0.1
+  max_vel_theta: 0.35
+  min_vel_theta: -0.35
+  min_in_place_vel_theta: 0.25
+
+  acc_lim_theta: 0.25
+  acc_lim_x: 2.5
+  acc_lim_Y: 2.5
+
+  holonomic_robot: false
+
+  meter_scoring: true
+
+  xy_goal_tolerance: 0.15
+  yaw_goal_tolerance: 0.25
+```
+- trajectory_planner.yaml의 예시이다.
