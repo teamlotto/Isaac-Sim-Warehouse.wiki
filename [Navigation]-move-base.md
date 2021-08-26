@@ -21,3 +21,5 @@
 - **Starting point 에 대한 로봇의 상대위치와 로봇에 대한 laser scanner의 상대위치 사이 transform topic을 Publish해야한다.**
 - **map topic을 Publish 해야한다.**
   - nav_msgs/OccupancyGrid type의 메시지다.
+## move_base node configuration
+- Move_base Node는 occupancy grid 기반으로 cost map을 만든다.
