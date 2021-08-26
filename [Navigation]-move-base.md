@@ -129,8 +129,77 @@ update_frequency: 5
 ```
 - 얼마나 cost를 다시 계산할지를 정의한다.
 ```yaml
-update_frequency: 5
+publish_frequency: 5
 ```
+- 얼마나 cost map이 topic에 publish 할지를 정의하는 파라미터
 ```yaml
-update_frequency: 5
+transform_tolerance: 0.25
 ```
+- Publish된 tf에서 지연되는 정도를 정의한다. (초단위)
+- 이것보다 오래되면 Planner는 Stop 한다.
+```yaml
+static_map: false
+```
+- map이 시간안에 바뀌는지에 대한 여부를 결정하고, true이면 map은 바뀌지 않는다.
+```yaml
+rolling_window: true
+```
+- map이 로봇의 Position을 따라야 하는지에 대한 여부를 결정한다.
+```yaml
+width: 3
+height: 3
+```
+- map의 size를 결정한다 (meter)
+```yaml
+origin_x: -1.5
+origin_y: -1.5
+```
+- 좌하단 map의 위치를 정의한다. (meter)
+- map size의 절반이면, rolling_window는 true로 설정되어야한다. 그러면 로봇은 항상 cost map center에 있다.
+```yaml
+resolution: 0.1
+```
+- single map cell의 사이즈를 결정한다 (meter)
+```yaml
+inflation_radius: 1.0
+```
+- cost가 고려되야하는 장애물까지의 거리를 정의한다.
+- 이 값보다 장애물이 멀리있음녀 cost로 다루지 않는다.
+```yaml
+plugins:
+       - {name: obstacle_layer,        type: "costmap_2d::VoxelLayer"}
+```
+- 특정 우리가 원하는 layer를 명시할 수 도 있다.
+```yaml
+local_costmap:
+  update_frequency: 5
+  publish_frequency: 5
+  transform_tolerance: 0.25
+  static_map: false
+  rolling_window: true
+  width: 3
+  height: 3
+  origin_x: -1.5
+  origin_y: -1.5
+  resolution: 0.1
+  inflation_radius: 0.6
+  plugins:
+      - {name: obstacle_layer,        type: "costmap_2d::VoxelLayer"}
+```
+- local_costmap_params.yaml의 예시이다.
+```yaml
+global_costmap:
+  update_frequency: 2.5
+  publish_frequency: 2.5
+  transform_tolerance: 0.5
+  width: 15
+  height: 15
+  origin_x: -7.5
+  origin_y: -7.5
+  rolling_window: true
+  inflation_radius: 2.5
+  resolution: 0.1
+  plugins:
+   - {name: static_layer,        type: "costmap_2d::StaticLayer"}
+```
+- global_costmap_params.yaml의 예시이다.
